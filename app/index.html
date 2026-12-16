@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <base href="/mungge-gureum-web/app/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="뭉게구름 - 시니어를 위한 우리 동네 정보와 이야기방 (웹 버전)">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF9F0">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="뭉게구름">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>뭉게구름</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #FFF9F0; color: #4A3422; }
+    body {
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: #FFF9F0;
+      z-index: 10;
+      transition: opacity .35s ease;
+    }
+    #loading.done { opacity: 0; pointer-events: none; }
+    #loading .name { font-size: 22px; font-weight: 700; letter-spacing: .04em; color: #DB8437; }
+    #loading .hint { font-size: 15px; color: #6C5444; }
+    #loading .bar { width: 120px; height: 4px; border-radius: 2px; background: #F7EEDF; overflow: hidden; }
+    #loading .bar i { display: block; width: 40%; height: 100%; background: #DB8437; animation: slide 1.2s infinite ease-in-out; }
+    @keyframes slide { 0% { margin-left: -40%; } 100% { margin-left: 100%; } }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <div class="name">뭉게구름</div>
+    <div class="bar"><i></i></div>
+    <div class="hint">앱을 준비하고 있어요. 잠시만 기다려 주세요.</div>
+  </div>
+
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading');
+      if (el) { el.classList.add('done'); setTimeout(function () { el.remove(); }, 400); }
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
